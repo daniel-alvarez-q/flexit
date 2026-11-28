@@ -55,7 +55,7 @@ a.horizontal-card:hover{
     overflow-y: auto;
     overflow-x: hidden;
     margin-bottom: 4px;
-    word-break: break-word;
+    /* word-break: break-word; */
     max-height: calc(1.3em * 2);
     text-align: left;
 }
@@ -86,7 +86,6 @@ a.horizontal-card:hover{
     font-weight: 400;
     height: 20px;
     overflow: hidden;
-    opacity: 0.85;
     line-height: 1.2;
     text-align: left;
 }
@@ -101,7 +100,6 @@ a.horizontal-card:hover{
     align-items: center;
     padding: 16px 20px;
     font-size: clamp(0.95rem, 2.5vw, 1.05rem);
-    line-height: 1.6;
 }
 
 .horizontal-card > .body > .content{
@@ -114,7 +112,7 @@ a.horizontal-card:hover{
     overflow-x: hidden;
     margin-bottom: 4px;
     word-break: break-word;
-    max-height: calc(1.3em * 2);
+    height: calc(1.3em * 2);
 }
 
 .horizontal-card > .body > .content::-webkit-scrollbar {
@@ -136,23 +134,59 @@ a.horizontal-card:hover{
 
 @media (max-width: 768px) {
     .horizontal-card {
-        min-height: 90px;
+        min-height: 100px;
+        flex-direction: column;
     }
 
     .horizontal-card > .header {
-        width: 35%;
-        padding: 10px 12px;
-        height: 90px;
+        flex-flow: row nowrap;
+        align-items: center;
+        width: 100%;
+        padding: 10px;
+        height: 43px;
     }
 
-    .horizontal-card > .header > .title {
-        margin-bottom: 2px;
+    .horizontal-card > .header > .title{
+        display: flex;
+        flex-direction: row;
+        align-items: baseline;
+        width: 70%;
+        height: 23px;
+        font-size: 1.1rem;
+        font-weight: 500;
+        overflow: hidden;
+        margin-bottom: 0;
+        text-align: left;
+    }
+
+    .horizontal-card > .header > .subtitle{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        width: 30%;
+        font-size: 0.8rem;
+        font-weight: 400;
+        height: 20px;
+        overflow: hidden;
+        line-height: 1;
+        justify-content: end;
     }
 
     .horizontal-card > .body {
-        width: 65%;
-        padding: 12px 16px;
-        height: 90px;
+        width:100%;
+        padding: 10px 10px;
+        height: 70px;
+        align-items:flex-start;
+    }
+
+    .horizontal-card > .body > .content{
+        font-size: 0.9rem;
+        font-weight: 300;
+        line-height: 1.2;
+        word-break: break-word;
+        text-align: left;
+        height: 50px;
+        margin-bottom: 0;
     }
 
     .horizontal-card > .body > .content::-webkit-scrollbar {
