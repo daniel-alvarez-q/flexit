@@ -12,6 +12,6 @@
     flex-wrap: nowrap;
     justify-content: space-around;
     gap:1rem;
-    max-height: 450px;
+    max-height: 400px;
     overflow: scroll;
 }
